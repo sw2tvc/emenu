@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- Primary SEO meta tags -->
+<meta name="title" content="eMenu by Ebele — Weekly Lunch Menu System">
+<meta name="description" content="eMenu by Ebele is a weekly meal ordering and collation system for sheltered housing and care homes. Built by Ebele Muorah. Streamlines resident meal selection, dine in/out routing, and daily kitchen order sheets.">
+<meta name="keywords" content="eMenu, Ebele Muorah, eMenu by Ebele, meal ordering system, care home menu software, sheltered housing menu, weekly lunch order, resident meal selection, care home catering software, Housing 21 menu system, assisted living meal ordering, UK care home software">
+<meta name="author" content="Ebele Muorah">
+<meta name="creator" content="Ebele Muorah">
+<meta name="publisher" content="Ebele Muorah">
+<meta name="robots" content="index, follow">
+<meta name="revisit-after" content="7 days">
+<meta name="language" content="English">
+<meta name="category" content="Care Home Software, Meal Ordering, Sheltered Housing Technology">
+<meta name="classification" content="Business Software">
+<meta name="copyright" content="Ebele Muorah 2026">
+
+<!-- Open Graph / Facebook / LinkedIn sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="eMenu by Ebele — Weekly Lunch Menu System">
+<meta property="og:description" content="Weekly meal ordering and collation system for sheltered housing and care homes. Covers 60 residents, 3 rotating weekly menus, dine in/out routing, and printable daily kitchen order sheets. Created by Ebele Muorah.">
+<meta property="og:site_name" content="eMenu by Ebele">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="eMenu by Ebele — Weekly Lunch Menu System">
+<meta name="twitter:description" content="Weekly meal ordering system for care homes and sheltered housing by Ebele Muorah. 60 residents, 3 rotating menus, dine in/out routing, kitchen order sheets.">
+<meta name="twitter:creator" content="@EbeleMuorah">
+
+<!-- Structured Data — JSON-LD for Google rich results -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "eMenu by Ebele",
+  "alternateName": "eMenu",
+  "description": "Weekly meal ordering and collation system for sheltered housing and care homes. Manages resident meal selections across 60 flats, 3 rotating weekly menus, dine in/out routing, and generates printable daily kitchen order sheets.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (browser-based)",
+  "author": {
+    "@type": "Person",
+    "name": "Ebele Muorah",
+    "jobTitle": "Software Developer and Property Portfolio Entrepreneur",
+    "url": "https://sw2tvc.com"
+  },
+  "creator": {
+    "@type": "Person",
+    "name": "Ebele Muorah"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock"
+  },
+  "keywords": "meal ordering, care home software, sheltered housing, weekly menu, resident meal selection, Ebele Muorah, eMenu",
+  "inLanguage": "en-GB",
+  "copyrightYear": "2026",
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Ebele Muorah"
+  }
+}
+</script>
+<title>eMenu by Ebele — Weekly Lunch Menu System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#EDE8DF;--dark:#18181A;--gold:#F2C35A;--dgold:#B8860B;
+  --c-mon:#C0392B;--l-mon:#FEF0EE;
+  --c-tue:#C05621;--l-tue:#FFF4EC;
+  --c-wed:#0E7A5F;--l-wed:#EAF8F3;
+  --c-thu:#6228A8;--l-thu:#F4EEFF;
+  --c-fri:#1057A0;--l-fri:#EBF3FC;
+  --c-sat:#A8720A;--l-sat:#FEF8EA;
+  --c-sun:#166C3E;--l-sun:#EAF8EF;
+  --r:9px;
+  --fh:'Playfair Display',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+}
+html{width:297mm;height:210mm;background:var(--bg);font-family:var(--fb);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:297mm;height:210mm;background:var(--bg);display:flex;flex-direction:column;padding:3.5mm 3.5mm 3mm;gap:2mm;overflow:hidden}
+
+/* ── FLAT NAVIGATOR ── */
+.flat-nav{display:flex;align-items:center;gap:4px;flex-shrink:0;background:var(--dark);border-radius:7px;padding:3px 8px}
+.flat-nav .arr{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:24px;height:38px;border-radius:4px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit}
+.flat-nav .arr:hover{background:rgba(255,255,255,.25)}
+.flat-nums{display:flex;flex-direction:column;gap:2px;flex:1}
+.flat-row{display:flex;gap:2px;justify-content:center}
+.fnum{min-width:24px;height:17px;border-radius:3px;font-size:12px;font-weight:600;color:rgba(255,255,255,.65);cursor:pointer;display:flex;align-items:center;justify-content:center;border:1px solid transparent;transition:all .12s;flex-shrink:0}
+.fnum:hover{color:#fff;background:rgba(255,255,255,.18)}
+.fnum.active{background:var(--gold);color:var(--dark);font-weight:700;border-color:var(--dgold)}
+.fnum.named{background:rgba(242,195,90,.28);color:var(--gold);border-color:rgba(242,195,90,.5);font-weight:700}
+
+/* ── HEADER ── */
+.hdr{background:var(--dark);border-radius:7px;padding:5px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.hdr-t{font-family:var(--fh);font-size:18px;font-weight:700;color:#fff;letter-spacing:.3px;white-space:nowrap}
+.hdr-t em{color:var(--gold);font-style:italic}
+.wk-ctrl{display:flex;align-items:center;gap:6px}
+.wk-ctrl button{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.wk-ctrl button:hover{background:rgba(255,255,255,.25)}
+#wkL{font-size:10px;font-weight:500;color:var(--gold);min-width:160px;text-align:center}
+.hdr-r{display:flex;gap:6px;align-items:center}
+.exp-btn{background:var(--gold);color:var(--dark);border:none;border-radius:5px;padding:4px 10px;font-size:9px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.05em;white-space:nowrap}
+.exp-btn:hover{background:#e0b030}
+
+/* ── ROWS ── */
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;flex:1;min-height:0}
+
+/* ── CARD ── */
+.card{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.10)}
+.c-head{padding:4px 9px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.c-head h2{font-family:var(--fh);font-size:14.5px;font-weight:700;color:#fff}
+.c-head .tag{font-size:8px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.2);padding:1px 5px;border-radius:3px}
+.clear-btn{font-size:8px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);border-radius:3px;padding:1.5px 5px;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap}
+.clear-btn:hover{background:rgba(255,255,255,.25);color:#fff}
+.c-body{flex:1;padding:4px 7px 4px;display:flex;flex-direction:column;gap:2.5px;overflow:hidden;border-bottom:3px solid transparent}
+.sec{display:flex;flex-direction:column;gap:1px}
+.slbl{font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:1.5px 5px;border-radius:3px;display:block;margin-bottom:1px;width:100%}
+.opt{display:flex;align-items:flex-start;gap:5px;padding:2px 4px;border-radius:5px;cursor:pointer;border:1.5px solid transparent;transition:background .12s;user-select:none}
+.opt:hover{background:#f5f5f5}
+.opt.on{border-color:var(--ac);background:var(--lc)}
+.rr{width:13px;height:13px;border-radius:50%;border:2px solid #C8C8C8;background:#fff;flex-shrink:0;margin-top:1.5px;position:relative;transition:border-color .15s}
+.opt.on .rr{border-color:var(--ac)}
+.opt.on .rr::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--ac)}
+.otxt{font-size:10.5px;font-weight:500;color:#222;line-height:1.25}
+.opt.on .otxt{color:var(--ac);font-weight:600}
+.orl{font-size:8.5px;font-style:italic;color:#C0C0C0;text-align:center;padding:.5px 0}
+
+/* colours */
+.mon{--ac:var(--c-mon);--lc:var(--l-mon)}.mon .c-head,.mon .slbl{background:var(--c-mon)}.mon .c-body{border-bottom-color:var(--c-mon)}
+.tue{--ac:var(--c-tue);--lc:var(--l-tue)}.tue .c-head,.tue .slbl{background:var(--c-tue)}.tue .c-body{border-bottom-color:var(--c-tue)}
+.wed{--ac:var(--c-wed);--lc:var(--l-wed)}.wed .c-head,.wed .slbl{background:var(--c-wed)}.wed .c-body{border-bottom-color:var(--c-wed)}
+.thu{--ac:var(--c-thu);--lc:var(--l-thu)}.thu .c-head,.thu .slbl{background:var(--c-thu)}.thu .c-body{border-bottom-color:var(--c-thu)}
+.fri{--ac:var(--c-fri);--lc:var(--l-fri)}.fri .c-head,.fri .slbl{background:var(--c-fri)}.fri .c-body{border-bottom-color:var(--c-fri)}
+.sat{--ac:var(--c-sat);--lc:var(--l-sat)}.sat .c-head,.sat .slbl{background:var(--c-sat)}.sat .c-body{border-bottom-color:var(--c-sat)}
+.sun{--ac:var(--c-sun);--lc:var(--l-sun)}.sun .c-head,.sun .slbl{background:var(--c-sun)}.sun .c-body{border-bottom-color:var(--c-sun)}
+
+/* ── IDENTITY CARD ── */
+.idc{border-radius:var(--r);background:linear-gradient(145deg,#FFF8E7,#FFE88A);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 8px;box-shadow:0 1px 5px rgba(0,0,0,.12);text-align:center;gap:2px;border:2px solid #E8C840;position:relative;overflow:hidden}
+.idc::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.5) 0%,transparent 70%);pointer-events:none}
+.idc-num{font-family:var(--fh);font-size:58px;font-weight:700;color:var(--dgold);line-height:.85;letter-spacing:-2px;position:relative}
+.idc-name{font-family:var(--fh);font-size:13px;font-weight:700;color:#5A3E00;position:relative;margin-top:3px}
+.idc-name input{font-family:var(--fh);font-size:13px;font-weight:700;color:#5A3E00;background:transparent;border:none;border-bottom:1px dashed #B8860B;text-align:center;width:100%;outline:none;cursor:text}
+.idc-div{width:30px;height:1.5px;background:var(--dgold);border-radius:1px;margin:3px auto}
+.idc-wklbl{font-size:9px;font-weight:700;color:var(--dgold);letter-spacing:.05em;position:relative}
+
+/* week slider */
+.wk-slider{display:flex;align-items:center;gap:4px;position:relative;margin:2px 0}
+.wk-slider button{width:16px;height:16px;border-radius:50%;border:1px solid var(--dgold);background:rgba(255,255,255,.6);color:var(--dgold);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.wk-slider button:hover{background:var(--dgold);color:#fff}
+.wk-dots{display:flex;gap:3px}
+.wk-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--dgold);background:transparent;cursor:pointer;transition:background .15s}
+.wk-dot.active{background:var(--dgold)}
+
+/* dine radio */
+.dine-row{display:flex;gap:8px;justify-content:center;margin-top:2px;position:relative}
+.dine-opt{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;font-weight:700;color:#5A3E00}
+.dine-opt .drr{width:14px;height:14px;border-radius:50%;border:2px solid var(--dgold);background:#fff;position:relative;flex-shrink:0}
+.dine-opt.on .drr::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--dgold)}
+
+/* comment box */
+.idc-comment{width:100%;margin-top:3px;position:relative}
+.idc-comment textarea{width:100%;height:30px;border:1px solid #E8C840;border-radius:4px;padding:3px 5px;font-size:7.5px;font-family:var(--fb);color:#5A3E00;background:rgba(255,255,255,.7);resize:none;outline:none;line-height:1.3}
+.idc-comment textarea::placeholder{color:#B8A060;font-style:italic}
+
+/* ── PRINT / EXPORT ── */
+@media print{
+  @page{size:A4 portrait;margin:12mm 10mm}
+  html,body{width:auto!important;height:auto!important;overflow:visible!important;background:#fff!important}
+  .flat-nav,.hdr,.row,.modal-overlay,.modal-hdr,.modal-tabs,.sheet-actions{display:none!important}
+  .modal-overlay{display:block!important;position:static!important;background:none!important}
+  .modal{width:100%!important;max-width:none!important;max-height:none!important;box-shadow:none!important;border-radius:0!important}
+  .modal-body{overflow:visible!important;padding:0!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* ── EXPORT MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:0;width:90vw;max-width:1100px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-hdr{background:var(--dark);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.modal-hdr h2{font-family:var(--fh);font-size:16px;color:#fff}
+.modal-hdr button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:4px 10px;border-radius:5px;cursor:pointer;font-family:inherit;font-size:11px}
+.modal-hdr button:hover{background:rgba(255,255,255,.3)}
+.modal-tabs{display:flex;gap:0;border-bottom:2px solid #eee;background:#f9f9f9;flex-shrink:0}
+.mtab{padding:8px 14px;font-size:11px;font-weight:600;cursor:pointer;color:#666;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;font-family:inherit;background:none;border-top:none;border-left:none;border-right:none}
+.mtab.active{color:var(--dark);border-bottom-color:var(--dark)}
+.modal-body{flex:1;overflow-y:auto;padding:16px}
+
+/* ── DAILY SHEET TABLE ── */
+.sheet-title{font-family:var(--fh);font-size:20px;font-weight:700;color:#fff;padding:10px 16px;border-radius:8px 8px 0 0;margin-bottom:0;display:flex;align-items:center;justify-content:space-between}
+.sheet-title span{font-size:12px;font-weight:400;opacity:.85}
+.sheet-subtitle{padding:6px 16px 10px;border-radius:0 0 6px 6px;font-size:11px;font-weight:600;color:#fff;margin-bottom:12px}
+.sheet-table{width:100%;border-collapse:collapse;font-size:11px;font-family:var(--fb);border:2px solid #aaa}
+.sheet-table thead tr:first-child th{font-size:12px;font-weight:800;text-align:center;padding:7px 5px;border:1px solid #aaa;color:#fff;letter-spacing:.04em}
+.sheet-table thead tr:last-child th{background:#f2f2f2;padding:5px 5px;text-align:center;font-weight:700;font-size:9.5px;border:1px solid #ccc;color:#333;letter-spacing:.03em}
+.sheet-table td{padding:5px 6px;border:1px solid #ccc;vertical-align:middle;line-height:1.3}
+.sheet-table td.tick{text-align:center;font-size:15px}
+.sheet-table tr:nth-child(even) td{background:#fafafa}
+.section-hdr td{font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#fff;padding:5px 8px;border:1px solid #aaa}
+.section-hdr.dine-in td{background:#1a6a3a}
+.section-hdr.dine-out td{background:#1a3a6a}
+.name-cell{font-weight:700;font-size:11px}
+.flat-cell{font-size:9px;color:#888}
+.comment-cell{font-size:9.5px;color:#555;font-style:italic}
+.sheet-actions{display:flex;gap:8px;margin-bottom:12px;align-items:center}
+.print-sheet-btn{border:none;border-radius:5px;padding:6px 14px;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;color:#fff}
+.print-sheet-btn:hover{opacity:.85}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- FLAT NAVIGATOR -->
+<div class="flat-nav">
+  <button class="arr" onclick="movFlat(-1)">&#8249;</button>
+  <div class="flat-nums" id="flatNums">
+    <div class="flat-row" id="flatRow1"></div>
+    <div class="flat-row" id="flatRow2"></div>
+  </div>
+  <button class="arr" onclick="movFlat(1)">&#8250;</button>
+</div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-t" id="mainTitle">Weekly <em>Lunch</em> Menu <span id="wkBadge" style="font-size:13px;color:rgba(255,255,255,.7)">(Week 1)</span></div>
+  <div class="wk-ctrl">
+    <button onclick="sW(-1)">&#8249;</button>
+    <div id="wkL">Week commencing</div>
+    <input type="date" id="wkDate" value="2026-05-04"
+      style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#F2C35A;font-size:10px;font-weight:600;border-radius:4px;padding:2px 6px;font-family:inherit;cursor:pointer;outline:none"
+      onchange="setDateFromPicker(this.value)">
+    <button onclick="sW(1)">&#8250;</button>
+  </div>
+  <div class="hdr-r">
+    <button class="exp-btn" style="background:#c0392b" onclick="clearAllFlat()">&#10005; Clear All Days</button>
+    <button class="exp-btn" style="background:#6228A8" onclick="openFlatQR()">&#9646; Flat QR</button>
+    <button class="exp-btn" style="background:#0E7A5F" onclick="openAppQR()">&#9646; App QR</button>
+    <button class="exp-btn" onclick="openExport()">&#8594; Export</button>
+    <button class="exp-btn" style="background:#1057A0" onclick="emailSheet()" id="emailBtn" title="Email current day sheet">&#9993; Email Sheet</button>
+  </div>
+</div>
+
+<!-- ROW 1: Identity + Mon Tue Wed -->
+<div class="row" id="r1"></div>
+<!-- ROW 2: Thu Fri Sat Sun -->
+<div class="row" id="r2"></div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="modalTitle">Daily Order Sheets</h2>
+      <div style="display:flex;gap:8px">
+        <button onclick="printSheets()">&#128438; Print All</button>
+        <button onclick="closeExport()">&#10005; Close</button>
+      </div>
+    </div>
+    <div class="modal-tabs" id="modalTabs"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// MENU DATA — 3 WEEKS
+// ═══════════════════════════════════════════
+const WEEKS = [
+  // WEEK 1 — 4 May 2026
+  {
+    label:'Week 1', date:'Mon 4 May 2026',
+    days:[
+      {id:'mon',name:'Monday',tag:'MON',
+       starter:[['Cream of Tomato Soup']],
+       main:[['Broccoli & Cheese Pasta Bake'],['Jerk Chicken']],
+       sides:[['Rice & Peas'],['Parsley Potatoes']],
+       dessert:[['Butterscotch Sponge'],['Braised Leeks or Cauliflower Florets']]},
+      {id:'tue',name:'Tuesday',tag:'TUE',
+       starter:[['Carrot & Ginger Soup']],
+       main:[['Spaghetti Carbonara'],['Vegetable Moussaka']],
+       sides:[['New Potatoes'],['Glazed Carrots or Garden Peas']],
+       dessert:[['Rhubarb Pie with Cream'],['Scones with Jam & Whipped Cream']]},
+      {id:'wed',name:'Wednesday',tag:'WED',
+       starter:[['Parsnip Soup']],
+       main:[['Poached Hake in Tomato & Basil Sauce'],['Curried Vegetable & Lentil Cottage Pie']],
+       sides:[['Creamy Mashed Potato'],['Roast Potatoes']],
+       dessert:[['Apple & Berry Crumble with Custard'],['Banana Mousse']]},
+      {id:'thu',name:'Thursday',tag:'THU',
+       starter:[['Yellow Split Pea Soup']],
+       main:[['Venison Lasagne with Garlic Bread'],['Macaroni Cheese, Tomatoes & Garlic Bread']],
+       sides:[['Parmentier Potatoes or Steamed Rice'],['Broccoli or Cauliflower Florets']],
+       dessert:[['Egg Custard Tart with Cream'],['Creamy Rice Pudding']]},
+      {id:'fri',name:'Friday',tag:'FRI',
+       starter:[['Vegetable Soup']],
+       main:[['Buttered Fish with Fresh Lemon & Tartar Sauce'],['Cheese & Broccoli Quiche']],
+       sides:[['Creamy Mashed Potato or Chips'],['Garden Peas or Baked Beans']],
+       dessert:[['Spotted Dick with Custard'],['Stewed Apple & Ginger with Cream']]},
+      {id:'sat',name:'Saturday',tag:'SAT',
+       starter:[['Leek & Potato Soup']],
+       main:[['Thai Green Vegetable & Chickpea Curry'],['All Day Breakfast']],
+       sides:[['Sautéed Potatoes or Rice & Peas'],['Sweetcorn or Broad Beans']],
+       dessert:[['Rhubarb Pie with Cream'],['Scones with Jam & Whipped Cream']]},
+      {id:'sun',name:'Sunday',tag:'SUN',
+       starter:[['Cream of Mushroom Soup']],
+       main:[['Roast Turkey, Sage & Onion Stuffing & Gravy'],['Winter Vegetable Wellington']],
+       sides:[['Creamy Mashed Potato or Roast Potatoes'],['Roasted Root Veg or Brussel Sprouts']],
+       dessert:[['Pear & Chocolate Sponge with Custard'],['Semolina Pudding & Honey']]}
+    ]
+  },
+  // WEEK 2 — 11 May 2026
+  {
+    label:'Week 2', date:'Mon 11 May 2026',
+    days:[
+      {id:'mon',name:'Monday',tag:'MON',
+       starter:[['Butternut Squash & Sweet Potato Soup']],
+       main:[['Lorne Sausage Casserole'],['Chicken & Leek Pie'],['Vegetarian Cottage Pie']],
+       sides:[['Boiled Potatoes or Herby Diced Potatoes'],['Sautéed Courgettes or Broccoli Florets']],
+       dessert:[['Chocolate Rice Pudding'],['Banana & Custard']]},
+      {id:'tue',name:'Tuesday',tag:'TUE',
+       starter:[['Cauliflower Soup']],
+       main:[['Thai Fish Cakes'],['Mince Lamb Hot Pot'],['Goat\'s Cheese & Red Onion Tart']],
+       sides:[['New Potatoes or Potato Croquettes'],['Braised Red Cabbage or Green Beans']],
+       dessert:[['Apple Pie with Custard'],['Winter Berry Flan with Cream']]},
+      {id:'wed',name:'Wednesday',tag:'WED',
+       starter:[['Vegetable Soup']],
+       main:[['Caribbean Brown Chicken Stew'],['Traditional Cornish Pasty'],['Creamy Leek & Mushroom Pasta']],
+       sides:[['Rice & Peas or Boiled Potatoes'],['Roasted Parsnips or Savoy Cabbage']],
+       dessert:[['Bread & Butter Pudding with Custard'],['Blackberry & Apple Fool']]},
+      {id:'thu',name:'Thursday',tag:'THU',
+       starter:[['Spicy Parsnip Soup']],
+       main:[['Gammon Steak & Fried Egg'],['Tomato & Feta Tart'],['Cottage Pie']],
+       sides:[['New Potatoes or Crispy Potato Wedges'],['Green Beans or Glazed Carrots']],
+       dessert:[['Jam Roly Poly with Custard'],['Poached Pear with Chocolate Sauce']]},
+      {id:'fri',name:'Friday',tag:'FRI',
+       starter:[['Carrot & Red Lentil Soup']],
+       main:[['Battered Fish with Fresh Lemon & Tartar Sauce'],['Veggie Sausage with Onion Gravy'],['Quiche Lorraine']],
+       sides:[['Creamy Mashed Potato or Chips'],['Minted Garden Peas or Baked Tomatoes']],
+       dessert:[['Apple & Mincemeat Crumble with Custard'],['Lemon Posset']]},
+      {id:'sat',name:'Saturday',tag:'SAT',
+       starter:[['Minted Pea Soup']],
+       main:[['Saturday Brunch'],['Sweet Chilli Quorn Stir Fry']],
+       sides:[['Parmentier Potatoes or Chips'],['Cauliflower Florets or Broccoli Florets']],
+       dessert:[['Chocolate Sponge with Custard'],['Fresh Fruit Salad with Ice Cream']]},
+      {id:'sun',name:'Sunday',tag:'SUN',
+       starter:[['Cream of Tomato Soup']],
+       main:[['Roast Lamb, Mint Sauce, Yorkshire Pudding & Gravy'],['Irish Cheese, Leek & Potato Slice']],
+       sides:[['Creamy Mashed Potato or Roast Potatoes'],['Baked Root Vegetables or Brussel Sprouts']],
+       dessert:[['Chocolate Eclair with Whipped Cream'],['Winter Berry Trifle']]}
+    ]
+  },
+  // WEEK 3 — 18 May 2026
+  {
+    label:'Week 3', date:'Mon 18 May 2026',
+    days:[
+      {id:'mon',name:'Monday',tag:'MON',
+       starter:[['White Onion Soup']],
+       main:[['Slow Roasted Korean Venison'],['Caribbean Fish'],['Mushroom & Spinach Pasta Bake']],
+       sides:[['Rice & Peas or Boiled Potatoes'],['Glazed Carrots or Garden Peas']],
+       dessert:[['Sticky Toffee Pudding with Ice Cream'],['Semolina Pudding & Honey']]},
+      {id:'tue',name:'Tuesday',tag:'TUE',
+       starter:[['Minestrone Soup']],
+       main:[['Chicken Sausages in Onion Gravy'],['Lamb Moussaka'],['Vegetarian Sausages with Onion Gravy']],
+       sides:[['Sautéed Potatoes or Potato Croquettes'],['Cauliflower Florets or Broccoli Florets']],
+       dessert:[['Bread & Butter Pudding with Custard'],['Jam Tart with Ice Cream']]},
+      {id:'wed',name:'Wednesday',tag:'WED',
+       starter:[['Lentil Soup']],
+       main:[['Roast Turkey with Cranberry Sauce'],['Venison & Vegetable Casserole'],['Vegetable Chilli with Rice']],
+       sides:[['Creamy Mashed Potato or Roast Potatoes'],['Savoy Cabbage or Mashed Swede']],
+       dessert:[['Cherry Pie with Whipped Cream'],['Chocolate Eclair with Whipped Cream']]},
+      {id:'thu',name:'Thursday',tag:'THU',
+       starter:[['Leek & Potato Soup']],
+       main:[['Shepherd\'s Pie'],['Pork Goulash'],['Lentil & Vegetable Casserole']],
+       sides:[['New Potatoes or Rice & Peas'],['Broccoli Florets or Glazed Carrots']],
+       dessert:[['Creamy Rice Pudding'],['Banana & Custard']]},
+      {id:'fri',name:'Friday',tag:'FRI',
+       starter:[['Mushroom Soup']],
+       main:[['Battered Fish with Fresh Lemon & Tartar Sauce'],['Cheese & Onion Pie'],['Caramelised Onion Sausage Roll']],
+       sides:[['Creamy Mashed Potato or Chips'],['Mushy Peas or Sweetcorn']],
+       dessert:[['Apple Crumble with Custard'],['Black Forest Gateau']]},
+      {id:'sat',name:'Saturday',tag:'SAT',
+       starter:[['Vegetable Soup']],
+       main:[['All Day Breakfast'],['Liver & Onion Casserole'],['Roasted Vegetable Lasagne']],
+       sides:[['Herby Diced Potatoes or Boiled Rice'],['Green Beans or Glazed Carrots']],
+       dessert:[['Steamed Ginger Sponge with Custard'],['Strawberry Mousse']]},
+      {id:'sun',name:'Sunday',tag:'SUN',
+       starter:[['Carrot & Coriander Soup']],
+       main:[['Roast Chicken, Sage & Onion Stuffing, Yorkshire Pudding & Gravy'],['Quorn Fillet with Sage & Onion Stuffing']],
+       sides:[['Creamy Mashed Potato or Roast Potatoes'],['Roasted Parsnips or Savoy Cabbage']],
+       dessert:[['Apple & Mincemeat Turnover with Cream'],['Winter Berry Trifle']]}
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+const TOTAL_FLATS = 60;
+const WEEK_CYCLE = 3;
+
+// Load from localStorage or initialise
+function loadState() {
+  try {
+    const s = localStorage.getItem('h21_menu_v1');
+    if (s) return JSON.parse(s);
+  } catch(e){}
+  return null;
+}
+
+function initState() {
+  const state = { currentFlat:26, currentWeekIdx:0, cycleOffset:0, flats:{} };
+  for (let f=1; f<=TOTAL_FLATS; f++) {
+    state.flats[f] = {
+      name: f===26 ? 'Aaron' : '',
+      weeks: {}
+    };
+    for (let w=0; w<WEEK_CYCLE; w++) {
+      state.flats[f].weeks[w] = {
+        dine: 'in', // 'in' or 'out'
+        comment: f===26 ? 'No Custard' : '',
+        days: {}
+      };
+      WEEKS[w].days.forEach(d => {
+        state.flats[f].weeks[w].days[d.id] = {
+          starter:null, main:null, sides:null, dessert:null
+        };
+      });
+    }
+  }
+  return state;
+}
+
+let ST = loadState() || initState();
+
+// Ensure new flats/weeks exist if schema updated
+function ensureFlat(f,w) {
+  if (!ST.flats[f]) ST.flats[f]={name:f===26?'Aaron':'',weeks:{}};
+  if (!ST.flats[f].weeks[w]) {
+    ST.flats[f].weeks[w]={dine:null,comment:f===26?'No Custard':'',days:{}};
+    WEEKS[w].days.forEach(d=>{ST.flats[f].weeks[w].days[d.id]={starter:null,main:null,sides:null,dessert:null};});
+  }
+}
+
+function save() {
+  try { localStorage.setItem('h21_menu_v1', JSON.stringify(ST)); } catch(e){}
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function movFlat(dir) {
+  let n = ST.currentFlat + dir;
+  if (n < 1) n = TOTAL_FLATS;
+  if (n > TOTAL_FLATS) n = 1;
+  ST.currentFlat = n;
+  save(); draw();
+}
+
+function goFlat(n) { ST.currentFlat = n; save(); draw(); }
+
+function sW(dir) {
+  ST.currentWeekIdx = ST.currentWeekIdx + dir;
+  if (ST.currentWeekIdx < 0) { ST.currentWeekIdx = WEEK_CYCLE-1; ST.cycleOffset = Math.max(0,(ST.cycleOffset||0)-1); }
+  else if (ST.currentWeekIdx >= WEEK_CYCLE) { ST.currentWeekIdx = 0; ST.cycleOffset = (ST.cycleOffset||0)+1; }
+  // Sync date picker to reflect newly selected week
+  syncDatePickerToWeek();
+  save(); draw();
+}
+
+function setWeek(idx) {
+  ST.currentWeekIdx = idx;
+  syncDatePickerToWeek();
+  save(); draw();
+}
+
+function syncDatePickerToWeek() {
+  // Compute the Monday date for the current weekIdx + cycleOffset
+  // and update both ST.manualDate and the picker input
+  var epoch = new Date(2026, 4, 4);
+  var totalWeeks = (ST.cycleOffset||0) * WEEK_CYCLE + ST.currentWeekIdx;
+  var d = new Date(epoch.getTime() + totalWeeks * 7 * 24 * 60 * 60 * 1000);
+  var y = d.getFullYear();
+  var m = String(d.getMonth()+1).padStart(2,'0');
+  var day = String(d.getDate()).padStart(2,'0');
+  ST.manualDate = y + '-' + m + '-' + day;
+  var dp = document.getElementById('wkDate');
+  if (dp) dp.value = ST.manualDate;
+}
+
+
+// ═══════════════════════════════════════════
+// PICK / SET
+// ═══════════════════════════════════════════
+function pick(dayId, sec, val) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  const cur = ST.flats[f].weeks[w].days[dayId][sec];
+  ST.flats[f].weeks[w].days[dayId][sec] = cur===val ? null : val;
+  save(); draw();
+}
+
+function setDine(val) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  ST.flats[f].weeks[w].dine = val;
+  save(); draw();
+}
+
+function setName(val) {
+  ST.flats[ST.currentFlat].name = val;
+  save();
+  // update flat number display
+  document.getElementById('idcNameInput').value = val;
+}
+
+function setComment(val) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  ST.flats[f].weeks[w].comment = val;
+  save();
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function opts(dayId, sec, groups) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  const cur = ST.flats[f].weeks[w].days[dayId][sec];
+  return groups.map((g,gi)=>
+    (gi>0?'<div class="orl">— or —</div>':'')+
+    g.map(v=>{
+      const on=cur===v;
+      const e=v.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+      return `<div class="opt${on?' on':''}" onclick="pick('${dayId}','${sec}','${e}')"><div class="rr"></div><span class="otxt">${v}</span></div>`;
+    }).join('')
+  ).join('');
+}
+
+function clearDay(dayId) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  ST.flats[f].weeks[w].days[dayId]={starter:null,main:null,sides:null,dessert:null};
+  save(); draw();
+}
+
+function card(d) {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  const ds=ST.flats[f].weeks[w].days[d.id];
+  const any=Object.values(ds).some(v=>v);
+  return `<div class="card ${d.id}${any?' active':''}">
+  <div class="c-head">
+    <h2>${d.name}</h2>
+    <div style="display:flex;align-items:center;gap:5px">
+      ${any?`<button class="clear-btn" onclick="clearDay('${d.id}')" title="Clear all selections">&#10005; Clear</button>`:''}
+      <span class="tag">${d.tag}</span>
+    </div>
+  </div>
+  <div class="c-body">
+    <div class="sec"><div class="slbl">Starter</div>${opts(d.id,'starter',d.starter)}</div>
+    <div class="sec"><div class="slbl">Main Course</div>${opts(d.id,'main',d.main)}</div>
+    <div class="sec"><div class="slbl">Sides</div>${opts(d.id,'sides',d.sides)}</div>
+    <div class="sec"><div class="slbl">Dessert</div>${opts(d.id,'dessert',d.dessert)}</div>
+  </div></div>`;
+}
+
+function idCard() {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  const fl=ST.flats[f];
+  const fw=fl.weeks[w];
+  const dine=fw.dine||'in';
+  const wk=WEEKS[w];
+  const co=ST.cycleOffset||0;
+  const wkNum=computeWeekNum(w,co);
+
+  const dots=WEEKS.map((_,i)=>`<div class="wk-dot${i===w?' active':''}" onclick="setWeek(${i})" title="${WEEKS[i].label}"></div>`).join('');
+
+  return `<div class="idc">
+  <div class="idc-num">${f}</div>
+  <div class="idc-name"><input id="idcNameInput" value="${fl.name||''}" placeholder="Resident name" oninput="setName(this.value)"></div>
+  <div class="idc-div"></div>
+  <div class="idc-wklbl">Week ${wkNum}</div>
+  <div class="wk-slider">
+    <div class="wk-dots">${dots}</div>
+  </div>
+  <div class="dine-row">
+    <div class="dine-opt${dine==='in'?' on':''}" onclick="setDine('in')"><div class="drr"></div>Dine In</div>
+    <div class="dine-opt${dine==='out'?' on':''}" onclick="setDine('out')"><div class="drr"></div>Dine Out</div>
+  </div>
+  <div class="idc-comment">
+    <textarea placeholder="Comments / dietary notes…" oninput="setComment(this.value)">${fw.comment||''}</textarea>
+  </div>
+</div>`;
+}
+
+function flatHasSelections(f) {
+  const w=ST.currentWeekIdx;
+  if(!ST.flats[f]||!ST.flats[f].weeks[w]) return false;
+  const days=ST.flats[f].weeks[w].days;
+  return Object.values(days).some(d=>Object.values(d).some(v=>v!==null));
+}
+
+function drawFlatNums() {
+  const c=ST.currentFlat;
+  let h1='',h2='';
+  for(let i=1;i<=30;i++){
+    const hasOrders=flatHasSelections(i);
+    const nm=ST.flats[i]&&ST.flats[i].name?ST.flats[i].name.trim():'';
+    const cls=['fnum',i===c?'active':'',hasOrders&&i!==c?'named':''].filter(Boolean).join(' ');
+    h1+=`<div class="${cls}" onclick="goFlat(${i})" title="${nm?nm+' — Flat '+i:'Flat '+i}">${i}</div>`;
+  }
+  for(let i=31;i<=TOTAL_FLATS;i++){
+    const hasOrders=flatHasSelections(i);
+    const nm=ST.flats[i]&&ST.flats[i].name?ST.flats[i].name.trim():'';
+    const cls=['fnum',i===c?'active':'',hasOrders&&i!==c?'named':''].filter(Boolean).join(' ');
+    h2+=`<div class="${cls}" onclick="goFlat(${i})" title="${nm?nm+' — Flat '+i:'Flat '+i}">${i}</div>`;
+  }
+  document.getElementById('flatRow1').innerHTML=h1;
+  document.getElementById('flatRow2').innerHTML=h2;
+}
+
+function downloadSheet(dc, dayName) {
+  const el = document.getElementById('modalBody');
+  const w = ST.currentWeekIdx;
+  const co = ST.cycleOffset||0;
+  const wkNum = computeWeekNum(w,co);
+  const wkDate = computeDate(w,co);
+  const html = [
+    '<!DOCTYPE html><html><head><meta charset="UTF-8">',
+    '<title>eMenu by Ebele — Weekly Lunch Menu System</title>',
+    '<style>',
+    'body{font-family:system-ui,sans-serif;padding:16px;max-width:960px;margin:0 auto}',
+    'table{width:100%;border-collapse:collapse;font-size:11px}',
+    'th,td{padding:5px 7px;border:1px solid #ccc}',
+    '.section-hdr td{font-weight:800;font-size:11px;text-transform:uppercase;color:#fff;padding:5px 8px}',
+    '.dine-in td{background:#1a6a3a} .dine-out td{background:#1a3a6a}',
+    '@media print{@page{size:A4 portrait;margin:12mm 10mm}}',
+    '*{-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+    '</style></head><body>',
+    el.innerHTML,
+    '</body></html>'
+  ].join('\n');
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = dayName.toLowerCase().replace(/ /g,'_') + '_week' + wkNum + '_orders.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function getBaseMonday() {
+  // Parse manualDate string as local date (avoid UTC offset issues)
+  const raw = ST.manualDate||'2026-05-04';
+  const [y,m,d] = raw.split('-').map(Number);
+  const dt = new Date(y, m-1, d); // local midnight
+  // Snap back to nearest Monday
+  const dow = dt.getDay(); // 0=Sun,1=Mon,...
+  const diff = dow===0 ? -6 : 1-dow;
+  dt.setDate(dt.getDate()+diff);
+  return dt;
+}
+
+function computeDate(weekIdx, cycleOffset) {
+  const base = getBaseMonday();
+  const totalWeeks = (cycleOffset||0)*WEEK_CYCLE + weekIdx;
+  const d = new Date(base.getTime() + totalWeeks*7*86400000);
+  return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
+}
+
+function setDateFromPicker(val) {
+  ST.manualDate = val;
+  // Calculate which week in the rotation the picked date corresponds to
+  // by counting weeks from the original epoch (4 May 2026 = Week 1, cycle 0)
+  var epoch = new Date(2026, 4, 4); // 4 May 2026 local
+  var picked = getBaseMonday();
+  var msPerWeek = 7 * 24 * 60 * 60 * 1000;
+  var weeksDiff = Math.round((picked.getTime() - epoch.getTime()) / msPerWeek);
+  if (weeksDiff < 0) weeksDiff = 0;
+  ST.cycleOffset = Math.floor(weeksDiff / WEEK_CYCLE);
+  ST.currentWeekIdx = weeksDiff % WEEK_CYCLE;
+  save(); draw();
+}
+
+function clearAllFlat() {
+  const f=ST.currentFlat, w=ST.currentWeekIdx;
+  ensureFlat(f,w);
+  WEEKS[w].days.forEach(d=>{
+    ST.flats[f].weeks[w].days[d.id]={starter:null,main:null,sides:null,dessert:null};
+  });
+  save(); draw();
+}
+
+function computeWeekNum(weekIdx, cycleOffset) {
+  return (cycleOffset||0)*WEEK_CYCLE + weekIdx + 1;
+}
+
+function draw() {
+  const w=ST.currentWeekIdx;
+  const co=ST.cycleOffset||0;
+  const wk=WEEKS[w];
+  const wkNum=computeWeekNum(w,co);
+  const wkDate=computeDate(w,co);
+  // Sync the date picker to show current base date
+  const dp=document.getElementById('wkDate');
+  if(dp){
+    if(ST.manualDate) dp.value=ST.manualDate;
+    else dp.value='2026-05-04';
+  }
+  document.getElementById('wkL').textContent='Week commencing';
+  document.getElementById('wkBadge').textContent='(Week '+wkNum+')';
+  document.getElementById('r1').innerHTML=idCard()+wk.days.slice(0,3).map(card).join('');
+  document.getElementById('r2').innerHTML=wk.days.slice(3,7).map(card).join('');
+  drawFlatNums();
+}
+
+// ═══════════════════════════════════════════
+// EXPORT MODAL
+// ═══════════════════════════════════════════
+function emailSheet() {
+  var w = ST.currentWeekIdx;
+  var co = ST.cycleOffset||0;
+  var wk = WEEKS[w];
+  var wkNum = computeWeekNum(w, co);
+  var wkDate = computeDate(w, co);
+  var f = ST.currentFlat;
+  ensureFlat(f, w);
+  var fl = ST.flats[f];
+  var fw = fl.weeks[w];
+  var nm = fl.name || ('Flat ' + f);
+
+  var subject = encodeURIComponent(
+    'Weekly Lunch Order — ' + nm + ' Flat ' + f +
+    ' — Week ' + wkNum + ' (' + wkDate + ')'
+  );
+
+  var lines = [];
+  lines.push('WEEKLY LUNCH ORDER SHEET');
+  lines.push('Resident: ' + nm + '  |  Flat: ' + f);
+  lines.push('Week ' + wkNum + '  |  ' + wkDate);
+  lines.push('Dine: ' + (fw.dine === 'out' ? 'OUT (taking food to flat)' : 'IN (dining room)'));
+  if (fw.comment) lines.push('Notes: ' + fw.comment);
+  lines.push('');
+  lines.push('============================================');
+
+  // Loop all 7 days
+  wk.days.forEach(function(day) {
+    var ds = fw.days[day.id];
+    var hasAny = ds && Object.values(ds).some(function(v){ return v !== null; });
+
+    lines.push('');
+    lines.push(day.name.toUpperCase());
+    lines.push('--------------------------------------------');
+
+    if (!hasAny) {
+      lines.push('  No selection made');
+      return;
+    }
+
+    // Soup
+    if (ds.starter) {
+      lines.push('  Soup:      ' + (day.starter[0] ? day.starter[0][0] : ds.starter));
+    }
+
+    // Main — show which option was chosen
+    if (ds.main) {
+      var allMains = day.main.map(function(g){return g[0];});
+      var mIdx = allMains.indexOf(ds.main);
+      lines.push('  Lunch ' + (mIdx + 1) + ':    ' + ds.main);
+    }
+
+    // Sides
+    if (ds.sides) {
+      var allSides = day.sides.map(function(g){return g[0];});
+      var sIdx = allSides.indexOf(ds.sides);
+      lines.push('  Side ' + (sIdx + 1) + ':     ' + ds.sides);
+    }
+
+    // Dessert
+    if (ds.dessert) {
+      var allDes = day.dessert.map(function(g){return g[0];});
+      var dIdx = allDes.indexOf(ds.dessert);
+      lines.push('  Dessert ' + (dIdx + 1) + ':  ' + ds.dessert);
+    }
+  });
+
+  lines.push('');
+  lines.push('============================================');
+  lines.push('Generated by eMenu by Ebele');
+
+  var body = encodeURIComponent(lines.join('\n'));
+  window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+}
+
+let currentExportDay = 0;
+
+function openExport() {
+  const w=ST.currentWeekIdx;
+  const wk=WEEKS[w];
+  document.getElementById('modalTitle').textContent=`Daily Order Sheets — ${wk.label} (${wk.date})`;
+
+  // Build tabs
+  const tabs=wk.days.map((d,i)=>
+    `<button class="mtab${i===0?' active':''}" onclick="showDay(${i})">${d.name}</button>`
+  ).join('');
+  document.getElementById('modalTabs').innerHTML=tabs;
+
+  currentExportDay=0;
+  renderDaySheet(0);
+  document.getElementById('exportModal').classList.add('open');
+}
+
+function closeExport() {
+  document.getElementById('exportModal').classList.remove('open');
+}
+
+function showDay(idx) {
+  currentExportDay=idx;
+  document.querySelectorAll('.mtab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  renderDaySheet(idx);
+}
+
+function renderDaySheet(dayIdx) {
+  const w=ST.currentWeekIdx;
+  const co=ST.cycleOffset||0;
+  const wk=WEEKS[w];
+  const day=wk.days[dayIdx];
+  const dc=day.id;
+  const wkNum=computeWeekNum(w,co);
+  const wkDate=computeDate(w,co);
+
+  const dayColor={mon:'#C0392B',tue:'#C05621',wed:'#0E7A5F',thu:'#6228A8',fri:'#1057A0',sat:'#A8720A',sun:'#166C3E'}[dc]||'#333';
+  const dayLight={mon:'#FDECEA',tue:'#FEF3EA',wed:'#E8F7F3',thu:'#F3EAFE',fri:'#E8F1FB',sat:'#FEF6E4',sun:'#E8F6EE'}[dc]||'#f5f5f5';
+
+  // Menu option labels for the reference key above the table
+  const soupName  = day.starter[0] ? day.starter[0][0] : '—';
+  const lunch1    = day.main[0]    ? day.main[0][0]    : '—';
+  const lunch2    = day.main[1]    ? day.main[1][0]    : (day.main[2] ? day.main[2][0] : '—');
+  const side1     = day.sides[0]   ? day.sides[0][0]   : '—';
+  const side2     = day.sides[1]   ? day.sides[1][0]   : '—';
+  const dessert1  = day.dessert[0] ? day.dessert[0][0] : '—';
+  const dessert2  = day.dessert[1] ? day.dessert[1][0] : '—';
+
+  const allMains  = day.main.map(g=>g[0]);
+  const allSides  = day.sides.map(g=>g[0]);
+  const allDes    = day.dessert.map(g=>g[0]);
+
+  const inFlats=[], outFlats=[];
+  for(let f=1;f<=TOTAL_FLATS;f++){
+    ensureFlat(f,w);
+    const fw2=ST.flats[f].weeks[w];
+    const hasDayData=fw2.days[dc]&&Object.values(fw2.days[dc]).some(v=>v!==null);
+    if(!hasDayData) continue; // skip flats with no selections for this day
+    if(fw2.dine==='out') outFlats.push(f);
+    else inFlats.push(f); // dine:'in' or null both count as dine-in if they have selections
+  }
+
+  // Flatten all options for group matching
+  const allMainsFlat=day.main.reduce((a,g)=>a.concat(g),[]);
+  const allSidesFlat=day.sides.reduce((a,g)=>a.concat(g),[]);
+  const allDesFlat=day.dessert.reduce((a,g)=>a.concat(g),[]);
+
+  function buildRows(flats) {
+    const ordered=flats.filter(f=>{
+      ensureFlat(f,w);
+      const ds=ST.flats[f].weeks[w].days[dc];
+      return ds && Object.values(ds).some(v=>v!==null);
+    });
+    if(!ordered.length) return `<tr><td colspan="9" style="text-align:center;color:#bbb;font-style:italic;padding:8px">No selections recorded for this day</td></tr>`;
+    return ordered.map((f,ri)=>{
+      const fl=ST.flats[f];
+      const fw=fl.weeks[w];
+      const ds=fw.days[dc];
+      const nm=fl.name||('Flat '+f);
+      const rowBg=ri%2===0?'#fff':dayLight;
+      const mainVal=ds.main||'';
+      const isL1=!!(day.main[0]&&day.main[0].includes(mainVal)&&mainVal);
+      const isL2=!!((day.main[1]&&day.main[1].includes(mainVal))||(day.main[2]&&day.main[2].includes(mainVal)))&&!!mainVal;
+      const sideVal=ds.sides||'';
+      const isS1=!!(day.sides[0]&&day.sides[0].includes(sideVal)&&sideVal);
+      const isS2=!!(day.sides[1]&&day.sides[1].includes(sideVal)&&sideVal);
+      const desVal=ds.dessert||'';
+      const isD1=!!(day.dessert[0]&&day.dessert[0].includes(desVal)&&desVal);
+      const isD2=!!(day.dessert[1]&&day.dessert[1].includes(desVal)&&desVal);
+      const tick=`<span style="font-size:16px;color:${dayColor}">✓</span>`;
+      return `<tr style="background:${rowBg}">
+        <td style="padding:4px 6px;border:1px solid #ccc;min-width:110px">
+          <div style="font-weight:700;font-size:11px">${nm}</div>
+          <div style="font-size:9px;color:#999">Flat ${f}</div>
+        </td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${ds.starter?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isL1?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isL2?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isS1?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isS2?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isD1?tick:''}</td>
+        <td style="padding:4px;border:1px solid #ccc;text-align:center;width:36px">${isD2?tick:''}</td>
+        <td style="padding:4px 6px;border:1px solid #ccc;font-size:9.5px;color:#555;font-style:italic;min-width:80px">${fw.comment||''}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Reference key: top info row + 3-column layout (Lunch | Side | Dessert)
+  const hc=(t)=>`<th style="padding:5px 8px;background:${dayColor};color:#fff;font-weight:700;font-size:10px;text-align:left;border:1px solid ${dayColor}cc;white-space:nowrap">${t}</th>`;
+  const vc=(v)=>`<td style="padding:5px 8px;border:1px solid #ddd;font-size:10.5px;background:#fff">${v}</td>`;
+  const keyBlock=`
+  <table style="width:100%;border-collapse:collapse;margin-bottom:8px;font-family:var(--fb);border:1px solid #ccc">
+    <thead>
+      <tr>
+        <th colspan="2" style="padding:6px 10px;background:${dayColor}18;border:1px solid #ccc;font-size:10px;color:#555;font-weight:500;font-style:italic;text-align:left">
+          ✓ Tick marks in the order grid indicate each resident's selection &nbsp;|&nbsp; <strong style="color:${dayColor}">SOUP:</strong> ${soupName}
+        </th>
+        <th colspan="2" style="padding:6px 10px;background:${dayColor}18;border:1px solid #ccc;font-size:10px;color:#555;font-weight:500;text-align:left">
+          &nbsp;
+        </th>
+        <th colspan="2" style="padding:6px 10px;background:${dayColor}18;border:1px solid #ccc;font-size:10px;color:#555;font-weight:500;text-align:left">
+          &nbsp;
+        </th>
+      </tr>
+      <tr>
+        ${hc('LUNCH 1')}${hc('LUNCH 2')}
+        ${hc('SIDE 1')}${hc('SIDE 2')}
+        ${hc('DESSERT 1')}${hc('DESSERT 2')}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        ${vc(lunch1)}${vc(lunch2)}
+        ${vc(side1)}${vc(side2)}
+        ${vc(dessert1)}${vc(dessert2)}
+      </tr>
+    </tbody>
+  </table>`;
+
+  // Two-row column header exactly like the physical sheet
+  const thead=`<thead>
+    <tr>
+      <th rowspan="2" style="background:${dayColor};color:#fff;padding:6px 8px;border:1px solid #aaa;text-align:left;font-size:11px;vertical-align:middle">Name / Room No.</th>
+      <th rowspan="2" style="background:${dayColor};color:#fff;padding:6px 6px;border:1px solid #aaa;text-align:center;font-size:11px;vertical-align:middle">Soup</th>
+      <th colspan="2" style="background:${dayColor};color:#fff;padding:5px 6px;border:1px solid #aaa;text-align:center;font-size:11px">Lunch</th>
+      <th colspan="2" style="background:${dayColor};color:#fff;padding:5px 6px;border:1px solid #aaa;text-align:center;font-size:11px">Side</th>
+      <th colspan="2" style="background:${dayColor};color:#fff;padding:5px 6px;border:1px solid #aaa;text-align:center;font-size:11px">Dessert</th>
+      <th rowspan="2" style="background:${dayColor};color:#fff;padding:6px 6px;border:1px solid #aaa;text-align:center;font-size:11px;vertical-align:middle">Comments</th>
+    </tr>
+    <tr>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">1</th>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">2</th>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">1</th>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">2</th>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">1</th>
+      <th style="background:${dayColor}cc;color:#fff;padding:4px 6px;border:1px solid #aaa;text-align:center;font-size:12px;font-weight:800">2</th>
+    </tr>
+  </thead>`;
+
+  const html=`
+  <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">
+    <button class="print-sheet-btn" style="background:${dayColor}" onclick="window.print()">&#128438; Print ${day.name} sheet</button>
+    <button class="print-sheet-btn" style="background:#2c7a4b" onclick="downloadSheet('${dc}','${day.name}')">&#8681; Download as HTML</button>
+  </div>
+
+  <div style="background:${dayColor};color:#fff;border-radius:8px 8px 0 0;padding:10px 14px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-family:var(--fh);font-size:20px;font-weight:700">${day.name}</div>
+    <div style="font-size:11px;opacity:.85">Week ${wkNum} &nbsp;·&nbsp; ${wkDate} &nbsp;·&nbsp; eMenu</div>
+  </div>
+  <div style="background:${dayColor}dd;color:#fff;padding:5px 14px 8px;border-radius:0 0 6px 6px;font-size:10px;margin-bottom:10px">
+    Menu reference key below — tick marks indicate each resident's selection
+  </div>
+
+  ${keyBlock}
+
+  <table style="width:100%;border-collapse:collapse;font-size:11px;font-family:var(--fb);border:2px solid #aaa;margin-bottom:24px">
+    ${thead}
+    <tbody>
+      <tr><td colspan="9" style="background:#1a6a3a;color:#fff;font-weight:800;font-size:11px;padding:5px 8px;border:1px solid #aaa;letter-spacing:.06em">🍽 &nbsp;DINE IN — ${inFlats.length} resident${inFlats.length!==1?'s':''}</td></tr>
+      ${buildRows(inFlats)}
+    </tbody>
+  </table>
+  <table style="width:100%;border-collapse:collapse;font-size:11px;font-family:var(--fb);border:2px solid #aaa">
+    ${thead}
+    <tbody>
+      <tr><td colspan="9" style="background:#1a3a6a;color:#fff;font-weight:800;font-size:11px;padding:5px 8px;border:1px solid #aaa;letter-spacing:.06em">🚶 &nbsp;DINE OUT — ${outFlats.length} resident${outFlats.length!==1?'s':''}</td></tr>
+      ${buildRows(outFlats)}
+    </tbody>
+  </table>`;
+
+  document.getElementById('modalBody').innerHTML=html;
+}
+
+function printSheets() { window.print(); }
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+draw();
+</script>
+<!-- BRANDING FOOTER — hidden on print -->
+<div id="brandFooter" style="position:fixed;bottom:0;left:0;right:0;background:rgba(24,24,26,0.88);color:rgba(255,255,255,0.45);font-size:8px;font-family:inherit;text-align:center;padding:2px 0;letter-spacing:0.08em;z-index:50;pointer-events:none">
+  eMenu &nbsp;·&nbsp; Designed &amp; developed by <strong style="color:#F2C35A">Ebele Muorah</strong> &nbsp;·&nbsp; &copy; 2026
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal" style="max-width:480px;min-height:auto">
+    <div class="modal-hdr" style="border-radius:12px 12px 0 0">
+      <h2 id="qrModalTitle">QR Code</h2>
+      <div style="display:flex;gap:8px">
+        <button onclick="downloadQR()">&#8681; Download</button>
+        <button onclick="document.getElementById('qrModal').classList.remove('open')">&#10005; Close</button>
+      </div>
+    </div>
+    <div style="padding:24px;display:flex;flex-direction:column;align-items:center;gap:16px;background:#fff;border-radius:0 0 12px 12px">
+      <div id="qrContainer" style="padding:16px;background:#fff;border:2px solid #eee;border-radius:8px"></div>
+      <div id="qrCaption" style="font-size:11px;color:#666;text-align:center;font-family:var(--fb);max-width:300px;line-height:1.5"></div>
+      <div style="font-size:10px;color:#aaa;font-style:italic;text-align:center">Scan with any smartphone camera to open</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// QR CODE FUNCTIONS
+function openAppQR() {
+  var url = window.location.href;
+  showQR('Open Menu System', url, 'Scan to open the eMenu by Ebele on any device on this network');
+}
+
+function openFlatQR() {
+  var f = ST.currentFlat;
+  var nm = (ST.flats[f] && ST.flats[f].name) ? ST.flats[f].name : ('Flat ' + f);
+  var base = window.location.href.split('#')[0];
+  var url = base + '#flat=' + f;
+  var caption = 'Scan to open the menu system for Flat ' + f + ' (' + nm + '). Care worker can record or verify this resident selection.';
+  showQR('Flat ' + f + ' — ' + nm, url, caption);
+}
+
+function showQR(title, url, caption) {
+  document.getElementById('qrModalTitle').textContent = title;
+  document.getElementById('qrCaption').textContent = caption;
+  var container = document.getElementById('qrContainer');
+  container.innerHTML = '';
+  new QRCode(container, {
+    text: url,
+    width: 220,
+    height: 220,
+    colorDark: '#18181A',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+  document.getElementById('qrModal').classList.add('open');
+}
+
+function downloadQR() {
+  var canvas = document.querySelector('#qrContainer canvas');
+  if (!canvas) {
+    var img = document.querySelector('#qrContainer img');
+    if (img) {
+      var a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'qr_flat' + ST.currentFlat + '.png';
+      a.click();
+    }
+    return;
+  }
+  var a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'qr_flat' + ST.currentFlat + '.png';
+  a.click();
+}
+
+window.addEventListener('load', function() {
+  var hash = window.location.hash;
+  if (hash && hash.indexOf('#flat=') === 0) {
+    var f = parseInt(hash.replace('#flat=', ''));
+    if (f >= 1 && f <= TOTAL_FLATS) {
+      ST.currentFlat = f;
+      save();
+      draw();
+    }
+  }
+});
+</script>
+</body>
+</html>
